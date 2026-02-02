@@ -1,54 +1,39 @@
-import { useState } from "react";
-import Button from "@mui/material/Button";
+import { useState } from "react"; 
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
+// import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
+import Item from "@mui/material/Stack";
 
 export default function LocalStateCounter({ cno }) {
   const [count, setCount] = useState(0);
 
+  // Event handler functions for click Event
+  const increaseCount = () => setCount(count + 1);
+  const decreaseCount = () => setCount(count - 1);
+
   return (
-    <Container maxWidth="sm">
-      <Paper
-        elevation={3}
-        sx={{
-          p: 2,               
-          mt: 2,              
-          textAlign: "center",
-          borderRadius: 2,    
-          background: "linear-gradient(135deg, #4f8fc0, #9cc9e8)",
-        }}
-      >
-        <Typography variant="subtitle1" fontWeight={600}>
-          {cno} : Local State Count
-        </Typography>
-
-        <Typography
-          variant="h5"        
-          sx={{ my: 1, color: "#1565c0", fontWeight: "bold" }}
-        >
-          {count}
-        </Typography>
-
-        <Stack direction="row" spacing={1.5} justifyContent="center">
-          <Button
-            size="small"     
-            variant="contained"
-          >
+    <>
+    {/* <Box  sx={{marginBottom:2, '& > button': { m: 1 } }}> */}
+      <Container maxWidth="sm">
+        <Box sx={{ bgcolor: '#cfe8fc', height: '100px',borderRadius: 2 }} >
+          <h3>{cno} : Local State Count: {count}</h3>  
+          <Stack direction={"row"} justifyContent={"center"} spacing={2}>       
+          
+          {/* Binding event handlers to buttons  */}
+          <Button variant="contained" onClick={increaseCount}>
             Increase
           </Button>
-
-          <Button
-            size="small"
-            variant="outlined"
-            color="error"
-          >
+          <Button variant="outlined" onClick={decreaseCount}>
             Decrease
           </Button>
-        </Stack>
-      </Paper>
-    </Container>
+          </Stack>
+        </Box>           
+
+      </Container>
+      
+    </>
+
   );
 }
